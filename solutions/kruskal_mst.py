@@ -1,6 +1,6 @@
 """Kruskal's minimum spanning tree algorithm."""
 
-from solutions.union_find import UnionFind
+from solutions.union_find import DisjointSet
 
 
 def minimum_spanning_tree(vertex_count: int, edges: list):
@@ -15,7 +15,7 @@ def minimum_spanning_tree(vertex_count: int, edges: list):
     if vertex_count == 1:
         return 0, []
     ordered = sorted(edges, key=lambda edge: edge[0])
-    sets = UnionFind(vertex_count)
+    sets = DisjointSet(vertex_count)
     chosen, total = [], 0
     for weight, u, v in ordered:
         if not (0 <= u < vertex_count and 0 <= v < vertex_count):
